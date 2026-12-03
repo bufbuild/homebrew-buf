@@ -16,8 +16,4 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Update master
         # we keep master around because homebrew cannot deal with the rename
-        run: |
-          git switch master
-          git pull origin master
-          git merge main
-          git push origin master
+        run: git push origin origin/main:refs/heads/master
