@@ -14,13 +14,19 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - run: brew install --build-from-source Formula/buf.rb
+      - run: brew update
+      - run: brew tap bufbuild/buf "$GITHUB_WORKSPACE"
+      - run: brew trust bufbuild/buf
+      - run: brew install --build-from-source bufbuild/buf/buf
       - run: buf --version
   darwin-x86_64:
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
-      - run: brew install --build-from-source Formula/buf.rb
+      - run: brew update
+      - run: brew tap bufbuild/buf "$GITHUB_WORKSPACE"
+      - run: brew trust bufbuild/buf
+      - run: brew install --build-from-source bufbuild/buf/buf
       - run: buf --version
   # Linux arm64 is not supported by Homebrew:
   # https://docs.brew.sh/Homebrew-on-Linux#arm-unsupported
@@ -30,5 +36,6 @@ jobs:
       - uses: actions/checkout@v7
       - name: Setup Homebrew
         uses: Homebrew/actions/setup-homebrew@main
-      - run: brew install --build-from-source Formula/buf.rb
+      - run: brew trust bufbuild/buf
+      - run: brew install --build-from-source bufbuild/buf/buf
       - run: buf --version
